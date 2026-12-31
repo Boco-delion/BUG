@@ -6,6 +6,10 @@ Kite is a lightweight browser-based workspace for reviewing charts across multip
 
 Open `index.html` in a modern browser. No build step or package installation is required. An internet connection is needed to load the TradingView chart.
 
+## Live app
+
+Open the hosted app at [boco-delion.github.io/BUG](https://boco-delion.github.io/BUG/).
+
 ## Use the workspace
 
 - Choose a watchlist instrument or enter a TradingView symbol, then select a timeframe.
