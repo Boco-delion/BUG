@@ -1,18 +1,18 @@
 # Kite Trading Analysis
 
-Kite is a workspace concept for analyzing market charts across multiple timeframes, with a primary focus on **XAUUSD (gold)**. It is intended to make chart review clear and consistent; it does not place trades or guarantee results.
+Kite is a lightweight browser-based workspace for reviewing charts across multiple timeframes, with a focus on **XAUUSD (gold)**. It combines a TradingView chart with a manual trade-planning checklist, journal, and basic risk calculator.
 
-## Today's trade chart
+## Run locally
 
-[Open the live XAUUSD chart on TradingView](https://www.tradingview.com/chart/?symbol=OANDA%3AXAUUSD) and select the timeframe you want to review. The chart is provided by TradingView; availability and data may depend on your account, broker, and region.
+Open `index.html` in a modern browser. No build step or package installation is required. An internet connection is needed to load the TradingView chart.
 
-## Analysis workflow
+## Use the workspace
 
-1. Open the chart and choose a timeframe that matches your trading plan.
-2. Review the broader trend first, then check the setup on your entry timeframe.
-3. Mark relevant support and resistance, possible entry areas, and invalidation levels.
-4. Record the reasoning and risks before considering a trade; re-check the chart as conditions change.
+- Choose a watchlist instrument or enter a TradingView symbol, then select a timeframe.
+- Review the chart and record your market bias, key levels, entry, stop, target, and notes.
+- Use the checklist to structure your review. The risk calculator estimates risk amount, position units, and reward-to-risk from the values you enter.
+- Your analysis is saved in this browser using local storage; it is not uploaded by Kite.
 
-The same process can be used for other instruments and timeframes. This repository currently documents the Kite workflow; it does not yet include a trading application or automated analysis engine.
+Chart data and the embedded chart are provided by TradingView. Symbol availability and data may vary by account, broker, or region. The position-size estimate is a basic price-distance calculation, not broker lot sizing; it does not account for contract specifications, currency conversion, fees, or slippage.
 
-> **Risk notice:** This material is for informational and educational purposes only, not financial advice. Trading leveraged products and precious metals involves significant risk. Make independent decisions and use appropriate risk controls.
+> **Risk notice:** Kite is for informational and educational purposes only, not financial advice. It does not provide guaranteed signals or place trades. Trading leveraged products and precious metals involves significant risk; make independent decisions and use appropriate risk controls.

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d15">
+    <meta name="description" content="A focused, multi-timeframe trading chart and analysis workspace, centered on XAUUSD.">
+    <title>Kite — Trading Analysis</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://s.tradingview.com">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Kite home">
+        <span class="brand-icon" aria-hidden="true">K</span>
+        <span>Kite<span class="brand-subtitle">MARKET WORKSPACE</span></span>
+      </a>
+      <div class="topbar-meta">
+        <span class="market-status"><span class="status-dot"></span> TradingView chart</span>
+        <a id="external-chart" class="external-link" href="https://www.tradingview.com/chart/?symbol=OANDA%3AXAUUSD" target="_blank" rel="noopener noreferrer">
+          Open in TradingView <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="chart-column" aria-label="Market chart">
+        <div class="instrument-bar">
+          <div class="instrument-heading">
+            <span class="eyebrow">CHARTING</span>
+            <h1 id="instrument-title">Gold / U.S. Dollar <span class="symbol-tag">XAUUSD</span></h1>
+          </div>
+          <form id="symbol-form" class="symbol-form">
+            <label class="visually-hidden" for="symbol-input">TradingView symbol</label>
+            <input id="symbol-input" name="symbol" value="OANDA:XAUUSD" autocomplete="off" spellcheck="false" aria-label="TradingView symbol">
+            <button type="submit">Load</button>
+          </form>
+        </div>
+
+        <div class="watchlist" aria-label="Quick symbols">
+          <span class="watchlist-label">WATCHLIST</span>
+          <button class="watch-item active" type="button" data-symbol="OANDA:XAUUSD" data-name="Gold / U.S. Dollar" aria-pressed="true">XAUUSD</button>
+          <button class="watch-item" type="button" data-symbol="OANDA:EURUSD" data-name="Euro / U.S. Dollar" aria-pressed="false">EURUSD</button>
+          <button class="watch-item" type="button" data-symbol="NASDAQ:AAPL" data-name="Apple Inc." aria-pressed="false">AAPL</button>
+          <button class="watch-item" type="button" data-symbol="BINANCE:BTCUSDT" data-name="Bitcoin / Tether" aria-pressed="false">BTCUSDT</button>
+        </div>
+
+        <div class="timeframe-bar">
+          <span class="watchlist-label">TIMEFRAME</span>
+          <div class="timeframes" role="group" aria-label="Chart timeframe">
+            <button type="button" data-interval="5" aria-pressed="false">5m</button>
+            <button type="button" data-interval="15" aria-pressed="false">15m</button>
+            <button type="button" data-interval="60" aria-pressed="true">1h</button>
+            <button type="button" data-interval="240" aria-pressed="false">4h</button>
+            <button type="button" data-interval="D" aria-pressed="false">1D</button>
+            <button type="button" data-interval="W" aria-pressed="false">1W</button>
+          </div>
+          <span class="chart-provider">Powered by TradingView</span>
+        </div>
+
+        <div class="chart-frame">
+          <iframe id="chart-frame" title="Interactive TradingView chart" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="chart-footnote">Chart data is supplied by TradingView and may be delayed or unavailable for some symbols.</p>
+      </section>
+
+      <aside class="analysis-column" aria-label="Trade analysis tools">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">YOUR WORKSPACE</span>
+            <h2>Trade analysis</h2>
+          </div>
+          <span class="save-indicator" id="save-indicator" role="status" aria-live="polite">Saved locally</span>
+        </div>
+
+        <section class="panel-card" aria-labelledby="plan-heading">
+          <div class="card-title">
+            <h3 id="plan-heading">Trade plan</h3>
+            <span class="card-icon" aria-hidden="true">01</span>
+          </div>
+          <div class="field-grid">
+            <label class="field">
+              <span>Market bias</span>
+              <select id="bias">
+                <option value="">Select bias</option>
+                <option value="Bullish">Bullish</option>
+                <option value="Bearish">Bearish</option>
+                <option value="Range / wait">Range / wait</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Direction</span>
+              <select id="direction">
+                <option value="long">Long</option>
+                <option value="short">Short</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Key levels</span>
+            <input id="levels" type="text" placeholder="Support, resistance, invalidation">
+          </label>
+          <div class="field-grid three-fields">
+            <label class="field">
+              <span>Entry</span>
+              <input id="entry" type="number" inputmode="decimal" step="any" placeholder="0.00">
+            </label>
+            <label class="field">
+              <span>Stop</span>
+              <input id="stop" type="number" inputmode="decimal" step="any" placeholder="0.00">
+            </label>
+            <label class="field">
+              <span>Target</span>
+              <input id="target" type="number" inputmode="decimal" step="any" placeholder="0.00">
+            </label>
+          </div>
+        </section>
+
+        <section class="panel-card" aria-labelledby="risk-heading">
+          <div class="card-title">
+            <h3 id="risk-heading">Risk calculator</h3>
+            <span class="card-icon" aria-hidden="true">02</span>
+          </div>
+          <div class="field-grid">
+            <label class="field">
+              <span>Account balance</span>
+              <input id="balance" type="number" inputmode="decimal" min="0" step="any" placeholder="10000">
+            </label>
+            <label class="field">
+              <span>Risk per trade (%)</span>
+              <input id="risk-percent" type="number" inputmode="decimal" min="0" max="100" step="any" value="1">
+            </label>
+          </div>
+          <div class="risk-results" aria-live="polite">
+            <div><span>Risk amount</span><strong id="risk-amount">—</strong></div>
+            <div><span>Estimated units*</span><strong id="position-size">—</strong></div>
+            <div><span>Reward / risk</span><strong id="reward-risk">—</strong></div>
+          </div>
+          <p class="fine-print">*Basic price-distance estimate, not broker lot sizing. Excludes contract size, conversion, fees, and slippage.</p>
+        </section>
+
+        <section class="panel-card checklist-card" aria-labelledby="checklist-heading">
+          <div class="card-title">
+            <h3 id="checklist-heading">Before you trade</h3>
+            <span class="card-icon" aria-hidden="true">03</span>
+          </div>
+          <label class="check-row"><input type="checkbox" data-check="trend"><span>Higher-timeframe context reviewed</span></label>
+          <label class="check-row"><input type="checkbox" data-check="levels"><span>Key levels and invalidation marked</span></label>
+          <label class="check-row"><input type="checkbox" data-check="risk"><span>Risk and position size considered</span></label>
+          <label class="check-row"><input type="checkbox" data-check="news"><span>Relevant news and volatility checked</span></label>
+        </section>
+
+        <section class="panel-card journal-card" aria-labelledby="journal-heading">
+          <div class="card-title">
+            <h3 id="journal-heading">Analysis notes</h3>
+            <span class="card-icon" aria-hidden="true">04</span>
+          </div>
+          <label class="visually-hidden" for="notes">Write your market thesis and trade notes</label>
+          <textarea id="notes" rows="4" placeholder="What is the setup? What would invalidate it?"></textarea>
+          <p class="fine-print">Notes stay in this browser on this device.</p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="page-footer">
+      <span>Kite is a chart-review workspace, not an automated trading system.</span>
+      <span>Trading involves risk. This is not financial advice.</span>
+    </footer>
+  </body>
+</html>
